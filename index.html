@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrieminuten-Rechner</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid main-container">
+        <div class="row min-vh-100">
+            <div class="col-12">
+                <div class="card-container">
+                    <div class="main-card">
+                        <div class="card-header">
+                            <h1 class="title">
+                                <i class="fas fa-clock"></i>
+                                Industrieminuten-Rechner
+                            </h1>
+                            <p class="subtitle">Wandeln Sie zwischen Industriezeit und normaler Zeit um</p>
+                        </div>
+                        
+                        <div class="card-body">
+                            <div class="conversion-tabs">
+                                <button class="tab-button active" data-tab="to-normal">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Industriezeit → Normalzeit
+                                </button>
+                                <button class="tab-button" data-tab="to-industrial">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Normalzeit → Industriezeit
+                                </button>
+                            </div>
+
+                            <div class="tab-content active" id="to-normal">
+                                <div class="input-section">
+                                    <label class="form-label">
+                                        <i class="fas fa-industry"></i>
+                                        Industrieminuten eingeben
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="number" 
+                                               class="form-control input-field" 
+                                               id="industrialInput" 
+                                               placeholder="z.B. 7.5" 
+                                               step="0.01"
+                                               min="0">
+                                        <span class="input-group-text unit-text">Std</span>
+                                    </div>
+                                    <small class="form-text">1 Industriestunde = 60 Industrieminuten = 100 Dezimalminuten</small>
+                                </div>
+
+                                <div class="conversion-arrow">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+
+                                <div class="result-section">
+                                    <label class="form-label">
+                                        <i class="fas fa-clock"></i>
+                                        Normale Zeit
+                                    </label>
+                                    <div class="result-display" id="normalResult">
+                                        <div class="result-value">--:--</div>
+                                        <div class="result-label">Stunden:Minuten</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-content" id="to-industrial">
+                                <div class="input-section">
+                                    <label class="form-label">
+                                        <i class="fas fa-clock"></i>
+                                        Normale Zeit eingeben
+                                    </label>
+                                    <div class="time-inputs">
+                                        <div class="input-group">
+                                            <input type="number" 
+                                                   class="form-control input-field" 
+                                                   id="hoursInput" 
+                                                   placeholder="Std" 
+                                                   min="0" 
+                                                   max="23">
+                                            <span class="input-group-text unit-text">h</span>
+                                        </div>
+                                        <div class="time-separator">:</div>
+                                        <div class="input-group">
+                                            <input type="number" 
+                                                   class="form-control input-field" 
+                                                   id="minutesInput" 
+                                                   placeholder="Min" 
+                                                   min="0" 
+                                                   max="59">
+                                            <span class="input-group-text unit-text">min</span>
+                                        </div>
+                                    </div>
+                                    <small class="form-text">Geben Sie Stunden und Minuten ein</small>
+                                </div>
+
+                                <div class="conversion-arrow">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+
+                                <div class="result-section">
+                                    <label class="form-label">
+                                        <i class="fas fa-industry"></i>
+                                        Industriezeit
+                                    </label>
+                                    <div class="result-display" id="industrialResult">
+                                        <div class="result-value">0.00</div>
+                                        <div class="result-label">Industriestunden</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn-calculate" id="calculateBtn">
+                                    <i class="fas fa-calculator"></i>
+                                    Berechnen
+                                </button>
+                                <button class="btn-reset" id="resetBtn">
+                                    <i class="fas fa-refresh"></i>
+                                    Zurücksetzen
+                                </button>
+                            </div>
+
+                            <div class="info-section">
+                                <div class="info-card">
+                                    <h3><i class="fas fa-info-circle"></i> Informationen</h3>
+                                    <ul>
+                                        <li><strong>Industrieminuten:</strong> Dezimalsystem für Zeiterfassung</li>
+                                        <li><strong>1 Industriestunde:</strong> 100 Industrieminuten</li>
+                                        <li><strong>1 normale Stunde:</strong> 60 normale Minuten</li>
+                                        <li><strong>Beispiel:</strong> 7,5 Industriestunden = 7:30 normale Zeit</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
